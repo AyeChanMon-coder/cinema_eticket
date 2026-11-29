@@ -12,6 +12,8 @@ use App\Services\SeatHoldService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class PaymentController extends Controller
 {
@@ -28,6 +30,14 @@ class PaymentController extends Controller
         $seatHoldService->expireOverdue();
 
         return response()->json($payment->fresh()->load(['booking.user', 'invoice']));
+    }
+
+    public function slip(Payment $payment): StreamedResponse
+    {
+        $path = $payment->getRawOriginal('paymentSlipUrl');
+        abort_unless($path && Storage::disk('public')->exists($path), 404, 'Payment slip not found.');
+
+        return Storage::disk('public')->response($path);
     }
 
     public function submit(
