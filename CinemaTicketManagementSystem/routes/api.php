@@ -67,6 +67,7 @@ Route::middleware(['auth:sanctum', IsAdmin::class])->prefix('admin')->group(func
     Route::apiResource('bookings', BookingController::class);
     Route::get('/payments', [PaymentController::class, 'index']);
     Route::get('/payments/{payment}', [PaymentController::class, 'show']);
+    Route::get('/payments/{payment}/slip', [PaymentController::class, 'slip']);
     Route::patch('/payments/{payment}/status', [PaymentController::class, 'updateStatus']);
     Route::get('/payment-methods', [PaymentMethodController::class, 'index']);
     Route::post('/payment-methods', [PaymentMethodController::class, 'store'])->middleware(IsSuperadmin::class);
